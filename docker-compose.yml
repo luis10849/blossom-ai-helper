@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  blossom-banking-helper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blossom-banking-helper
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-small}
+      - CHROMA_PERSIST_DIR=/app/chroma_db
+      - CHROMA_COLLECTION_NAME=${CHROMA_COLLECTION_NAME:-blossom_banking}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - API_DEBUG=${API_DEBUG:-false}
+    volumes:
+      # Persist vector store data
+      - chroma_data:/app/chroma_db
+      # Mount knowledge base (read-only)
+      - ./data/pdfs:/app/data/pdfs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  chroma_data:
+    name: blossom_chroma_data

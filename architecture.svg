@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+  <defs>
+    <style>
+      .title { font: bold 24px sans-serif; fill: #1a365d; }
+      .subtitle { font: 14px sans-serif; fill: #4a5568; }
+      .box-title { font: bold 14px sans-serif; fill: white; }
+      .box-text { font: 12px sans-serif; fill: #2d3748; }
+      .label { font: 11px sans-serif; fill: #718096; }
+      .arrow { stroke: #4a5568; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-dashed { stroke: #a0aec0; stroke-width: 2; stroke-dasharray: 5,5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4a5568"/>
+    </marker>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4299e1"/>
+      <stop offset="100%" style="stop-color:#3182ce"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#48bb78"/>
+      <stop offset="100%" style="stop-color:#38a169"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#9f7aea"/>
+      <stop offset="100%" style="stop-color:#805ad5"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ed8936"/>
+      <stop offset="100%" style="stop-color:#dd6b20"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#38b2ac"/>
+      <stop offset="100%" style="stop-color:#319795"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="700" fill="#f7fafc"/>
+
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" class="title">Blossom Banking Helper - Architecture</text>
+  <text x="450" y="55" text-anchor="middle" class="subtitle">RAG Agent with LangGraph, FastAPI, and ChromaDB</text>
+
+  <!-- Chat UI Box -->
+  <g transform="translate(300, 75)">
+    <rect width="300" height="50" rx="8" fill="url(#blueGrad)"/>
+    <text x="150" y="30" text-anchor="middle" class="box-title">Chat UI (HTML/JS)</text>
+  </g>
+
+  <!-- Arrow from UI to API -->
+  <line x1="450" y1="125" x2="450" y2="155" class="arrow"/>
+  <text x="470" y="145" class="label">HTTP/SSE</text>
+
+  <!-- FastAPI Server Box -->
+  <g transform="translate(150, 160)">
+    <rect width="600" height="80" rx="8" fill="url(#greenGrad)"/>
+    <text x="300" y="25" text-anchor="middle" class="box-title">FastAPI Server</text>
+    <rect x="20" y="40" width="160" height="30" rx="4" fill="white" fill-opacity="0.9"/>
+    <text x="100" y="60" text-anchor="middle" class="box-text">POST /chat</text>
+    <rect x="200" y="40" width="200" height="30" rx="4" fill="white" fill-opacity="0.9"/>
+    <text x="300" y="60" text-anchor="middle" class="box-text">GET /chat/stream (SSE)</text>
+    <rect x="420" y="40" width="160" height="30" rx="4" fill="white" fill-opacity="0.9"/>
+    <text x="500" y="60" text-anchor="middle" class="box-text">GET /health</text>
+  </g>
+
+  <!-- Arrow from API to Agent -->
+  <line x1="450" y1="240" x2="450" y2="270" class="arrow"/>
+
+  <!-- LangGraph Agent Box -->
+  <g transform="translate(100, 275)">
+    <rect width="700" height="200" rx="8" fill="#edf2f7" stroke="#cbd5e0" stroke-width="2"/>
+    <text x="350" y="25" text-anchor="middle" class="title" style="font-size: 16px;">LangGraph Agent</text>
+
+    <!-- Intent Classification -->
+    <g transform="translate(30, 45)">
+      <rect width="130" height="60" rx="6" fill="url(#purpleGrad)"/>
+      <text x="65" y="25" text-anchor="middle" class="box-title">Classify</text>
+      <text x="65" y="45" text-anchor="middle" class="box-title" style="font-size: 11px;">Intent</text>
+    </g>
+
+    <!-- Arrow -->
+    <line x1="165" y1="75" x2="195" y2="75" class="arrow" transform="translate(0, 45)"/>
+
+    <!-- Retrieve Documents -->
+    <g transform="translate(200, 45)">
+      <rect width="130" height="60" rx="6" fill="url(#tealGrad)"/>
+      <text x="65" y="25" text-anchor="middle" class="box-title">Retrieve</text>
+      <text x="65" y="45" text-anchor="middle" class="box-title" style="font-size: 11px;">Documents</text>
+    </g>
+
+    <!-- Arrow -->
+    <line x1="335" y1="75" x2="365" y2="75" class="arrow" transform="translate(0, 45)"/>
+
+    <!-- Check Holidays -->
+    <g transform="translate(370, 45)">
+      <rect width="130" height="60" rx="6" fill="url(#orangeGrad)"/>
+      <text x="65" y="25" text-anchor="middle" class="box-title">Check</text>
+      <text x="65" y="45" text-anchor="middle" class="box-title" style="font-size: 11px;">Holidays</text>
+    </g>
+
+    <!-- Arrow -->
+    <line x1="505" y1="75" x2="535" y2="75" class="arrow" transform="translate(0, 45)"/>
+
+    <!-- Generate Answer -->
+    <g transform="translate(540, 45)">
+      <rect width="130" height="60" rx="6" fill="url(#blueGrad)"/>
+      <text x="65" y="25" text-anchor="middle" class="box-title">Generate</text>
+      <text x="65" y="45" text-anchor="middle" class="box-title" style="font-size: 11px;">Answer</text>
+    </g>
+
+    <!-- Conditional edge label -->
+    <text x="435" y="135" text-anchor="middle" class="label">(conditional)</text>
+
+    <!-- Out of scope path -->
+    <g transform="translate(30, 145)">
+      <rect width="130" height="40" rx="6" fill="#fc8181"/>
+      <text x="65" y="26" text-anchor="middle" class="box-title" style="font-size: 12px;">Out of Scope</text>
+    </g>
+    <line x1="95" y1="105" x2="95" y2="145" class="arrow-dashed" transform="translate(0, 45)"/>
+  </g>
+
+  <!-- ChromaDB Box -->
+  <g transform="translate(100, 510)">
+    <rect width="200" height="70" rx="8" fill="url(#purpleGrad)"/>
+    <text x="100" y="30" text-anchor="middle" class="box-title">ChromaDB</text>
+    <text x="100" y="50" text-anchor="middle" class="box-title" style="font-size: 11px;">Vector Store</text>
+  </g>
+
+  <!-- Arrow from Agent to ChromaDB -->
+  <line x1="265" y1="475" x2="200" y2="505" class="arrow"/>
+  <text x="200" y="490" class="label">similarity search</text>
+
+  <!-- OpenAI Box -->
+  <g transform="translate(350, 510)">
+    <rect width="200" height="70" rx="8" fill="url(#greenGrad)"/>
+    <text x="100" y="30" text-anchor="middle" class="box-title">OpenAI API</text>
+    <text x="100" y="50" text-anchor="middle" class="box-title" style="font-size: 11px;">GPT-4o-mini + Embeddings</text>
+  </g>
+
+  <!-- Arrow from Agent to OpenAI -->
+  <line x1="450" y1="475" x2="450" y2="505" class="arrow"/>
+  <text x="470" y="495" class="label">LLM calls</text>
+
+  <!-- Nager.Date API Box -->
+  <g transform="translate(600, 510)">
+    <rect width="200" height="70" rx="8" fill="url(#orangeGrad)"/>
+    <text x="100" y="30" text-anchor="middle" class="box-title">Nager.Date API</text>
+    <text x="100" y="50" text-anchor="middle" class="box-title" style="font-size: 11px;">US Federal Holidays</text>
+  </g>
+
+  <!-- Arrow from Agent to Nager.Date -->
+  <line x1="535" y1="475" x2="700" y2="505" class="arrow-dashed"/>
+  <text x="640" y="490" class="label">holiday check</text>
+
+  <!-- Knowledge Base -->
+  <g transform="translate(100, 610)">
+    <rect width="700" height="70" rx="8" fill="#e2e8f0" stroke="#a0aec0" stroke-width="1"/>
+    <text x="350" y="25" text-anchor="middle" class="box-text" style="font-weight: bold;">Knowledge Base (6 Documents)</text>
+    <text x="350" y="50" text-anchor="middle" class="label">login_security_items | personal_banking_training | phone_banking_training | magic_training_back_office | magic_training_member_admin | sign_up_online_access</text>
+  </g>
+
+  <!-- Arrow from ChromaDB to Knowledge Base -->
+  <line x1="200" y1="580" x2="200" y2="605" class="arrow"/>
+
+</svg>
